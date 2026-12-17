@@ -1,0 +1,30 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug QEMU",
+            "type": "lldb",
+            "initCommands": [
+                // TODO: Once custom data types are introduced formatters should be written to make visualization easier.
+                // "command script import '${workspaceFolder}/.vscode/formatters.py'"
+            ],
+            "request": "attach",
+            "targetCreateCommands": [
+                "target create \"${workspaceFolder}/build/kernel.elf\""
+            ],
+            "processCreateCommands": [
+                "gdb-remote 127.0.0.1:1234"
+            ],
+            "postRunCommands": [
+                "continue"
+            ],
+            "preLaunchTask": "Build OS and Start QEMU",
+            "postDebugTask": "Stop QEMU",
+
+            // TODO: Setup the approrpate source map configurations to avoid full paths in the output binary.
+            // "sourceMap": {
+            //     "./build": "${workspaceFolder}",
+            // },
+        }
+    ]
+}
