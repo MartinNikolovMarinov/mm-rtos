@@ -1,0 +1,49 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "CONFIGURED_FROM_PRESET": "ON",
+
+                "MM_BOARD": "raspi3bplus",
+                "MM_CPU": "cortex-a53",
+                "MM_ISA": "armv8-a",
+                "MM_PROCESSOR_ARCH": "aarch64",
+                "MM_SOC": "BCM2837B0"
+            }
+        },
+        {
+            "name": "debug-base",
+            "hidden": true,
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "release-base",
+            "hidden": true,
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "clang-debug",
+            "displayName": "Clang debug configuration.",
+            "description": "Debug build configured with the bare-metal AArch64 Clang toolchain.",
+            "inherits": "debug-base",
+            "toolchainFile": "${sourceDir}/cmake/toolchains/clang-aarch64-none-elf.cmake"
+        },
+        {
+            "name": "clang-release",
+            "displayName": "Clang release configuration.",
+            "description": "Release build configured with the bare-metal AArch64 Clang toolchain.",
+            "inherits": "release-base",
+            "toolchainFile": "${sourceDir}/cmake/toolchains/clang-aarch64-none-elf.cmake"
+        }
+    ]
+}
