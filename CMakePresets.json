@@ -12,7 +12,9 @@
                 "MM_CPU": "cortex-a53",
                 "MM_ISA": "armv8-a",
                 "MM_PROCESSOR_ARCH": "aarch64",
-                "MM_SOC": "BCM2837B0"
+                "MM_SOC": "BCM2837B0",
+
+                "MM_RUNNING_IN_QEMU": "ON"
             }
         },
         {

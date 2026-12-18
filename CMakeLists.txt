@@ -76,6 +76,7 @@ function(create_exe target)
         "MM_DEBUG=$<BOOL:${MM_DEBUG}>"
         "MM_EXECUTABLE_DIR=\"${CMAKE_CURRENT_BINARY_DIR}\""
         "MM_DATA_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/data\""
+        "MM_RUNNING_IN_QEMU=$<BOOL:${MM_RUNNING_IN_QEMU}>"
     )
 endfunction()
 
@@ -89,6 +90,7 @@ require_option(
     MM_ISA
     MM_PROCESSOR_ARCH
     MM_SOC
+    MM_RUNNING_IN_QEMU
 )
 
 if(NOT CMAKE_BUILD_TYPE OR CMAKE_BUILD_TYPE STREQUAL "Release")

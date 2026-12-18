@@ -40,6 +40,22 @@ _start:
 2:
     // Enter the C kernel
     bl kernel_main
+
+#if MM_RUNNING_IN_QEMU
+    // FIXME: This flag is a bit of a hack. I need to think of a better way to do this.
+    //        There should be a function that shutsdown the kernel I guess.
+
+    // AArch64 semihosting SYS_EXIT: x1 points to {reason, exit status}.
+    // Only enabled for QEMU builds launched with semihosting support.
+    sub sp, sp, #16
+    ldr x0, =0x20026 // ADP_Stopped_ApplicationExit
+    stp x0, xzr, [sp] // Exit status 0 (success).
+    mov x1, sp
+    mov x0, #0x18 // SYS_EXIT
+    hlt #0xf000
+    add sp, sp, #16 // Fall back to parking if the call returns.
+#endif
+
 park:
     // WFE (Wait For Event) can suspend execution until an event occurs.
     // If an event is already pending, it returns immediately; the loop waits again.

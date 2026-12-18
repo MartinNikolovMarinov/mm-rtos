@@ -20,6 +20,7 @@ exec qemu-system-aarch64 \
     -display none \
     -serial file:uart.log \
     -monitor none \
+    -semihosting-config enable=on,target=native \
     -S -gdb tcp:127.0.0.1:1234 \
     -daemonize \
     -pidfile qemu-debug.pid
