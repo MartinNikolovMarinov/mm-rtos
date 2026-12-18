@@ -3,7 +3,6 @@
 // IMPORTANT: It's best to avoid adding any includes to this file to avoid cyclic dependencies, because everyting depends on in.
 
 #include <stdint.h>
-#include <stddef.h>
 
 typedef int8_t i8;
 typedef int16_t i16;
