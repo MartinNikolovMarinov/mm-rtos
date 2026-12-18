@@ -18,7 +18,7 @@ exec qemu-system-aarch64 \
     -accel tcg \
     -kernel kernel8.img \
     -display none \
-    -serial null \
+    -serial file:uart.log \
     -monitor none \
     -S -gdb tcp:127.0.0.1:1234 \
     -daemonize \

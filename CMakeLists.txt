@@ -69,6 +69,7 @@ function(create_exe target)
     # Add the binary directory in the include path
     target_include_directories(${target} PRIVATE
         ${CMAKE_CURRENT_BINARY_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
     )
 
     target_compile_definitions(${target} PRIVATE
