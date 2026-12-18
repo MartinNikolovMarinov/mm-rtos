@@ -1,5 +1,7 @@
 #include "types.h"
 
+extern u64 asm_add(u64 a, u64 b);
+
 #define UART0_BASE 0x3F201000UL
 
 #define UART0_DR (*(volatile u32 *)(UART0_BASE + 0x00))
@@ -45,8 +47,14 @@ void uart_putc(char c) {
 void kernel_main(void) {
     uart_init();
 
-    const char *message = "Hello, world!\n";
+    u64 sum = asm_add(2, 3);
+
+    const char *message = "Hello, world!\n2 + 3 = ";
     while (*message) {
         uart_putc(*message++);
     }
+
+    // Convert this example's single-digit result to an ASCII character.
+    uart_putc((char)('0' + sum));
+    uart_putc('\n');
 }

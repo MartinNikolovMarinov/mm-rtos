@@ -120,6 +120,9 @@ create_exe(${kernel})
 target_sources(${kernel} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/main.c
     ${CMAKE_CURRENT_SOURCE_DIR}/boot.S
+
+    # TODO: Put the assembly sandbox behind a development flag.
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/asm_sandbox/01.add.S
 )
 target_link_options(${kernel} PRIVATE
     -fuse-ld=lld # use llvm linker
