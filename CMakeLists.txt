@@ -107,6 +107,7 @@ log_info("C Version:                     ${CMAKE_C_STANDARD}")
 log_info("Compiler:                      ${CMAKE_C_COMPILER_ID}")
 log_info("Compiler Version:              ${CMAKE_C_COMPILER_VERSION}")
 log_info("Debug:                         ${MM_DEBUG}")
+log_info("QEMU flag:                     ${MM_RUNNING_IN_QEMU}")
 log_info("TARGET Board:                  ${MM_BOARD}")
 log_info("TARGET CPU:                    ${MM_CPU}")
 log_info("TARGET Instruction Set:        ${MM_ISA}")
@@ -120,7 +121,7 @@ log_info("---------------------------------------------")
 
 create_exe(${kernel})
 target_sources(${kernel} PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/main.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/kernel.c
     ${CMAKE_CURRENT_SOURCE_DIR}/boot.S
 
     # TODO: Put the assembly sandbox behind a development flag.

@@ -8,13 +8,13 @@
             "cacheVariables": {
                 "CONFIGURED_FROM_PRESET": "ON",
 
+                "MM_RUNNING_IN_QEMU": "OFF",
+
                 "MM_BOARD": "raspi3bplus",
                 "MM_CPU": "cortex-a53",
                 "MM_ISA": "armv8-a",
                 "MM_PROCESSOR_ARCH": "aarch64",
-                "MM_SOC": "BCM2837B0",
-
-                "MM_RUNNING_IN_QEMU": "ON"
+                "MM_SOC": "BCM2837B0"
             }
         },
         {
@@ -38,14 +38,20 @@
             "displayName": "Clang debug configuration.",
             "description": "Debug build configured with the bare-metal AArch64 Clang toolchain.",
             "inherits": "debug-base",
-            "toolchainFile": "${sourceDir}/cmake/toolchains/clang-aarch64-none-elf.cmake"
+            "toolchainFile": "${sourceDir}/cmake/toolchains/clang-aarch64-none-elf.cmake",
+            "cacheVariables" : {
+                "MM_RUNNING_IN_QEMU": "ON"
+            }
         },
         {
             "name": "clang-release",
             "displayName": "Clang release configuration.",
             "description": "Release build configured with the bare-metal AArch64 Clang toolchain.",
             "inherits": "release-base",
-            "toolchainFile": "${sourceDir}/cmake/toolchains/clang-aarch64-none-elf.cmake"
+            "toolchainFile": "${sourceDir}/cmake/toolchains/clang-aarch64-none-elf.cmake",
+            "cacheVariables" : {
+                "MM_RUNNING_IN_QEMU": "ON"
+            }
         }
     ]
 }

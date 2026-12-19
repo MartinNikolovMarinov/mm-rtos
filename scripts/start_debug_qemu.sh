@@ -2,10 +2,13 @@
 
 set -euo pipefail
 
-build_dir=$(realpath "$(dirname -- "${BASH_SOURCE[0]}")/../build")
+project_dir=$(realpath "$(dirname -- "${BASH_SOURCE[0]}")/..")
+build_dir=${project_dir}/build
 
-cd -- "$build_dir"
+mkdir -p "$build_dir"
+cd "$build_dir"
 
+cmake -S $project_dir -B $build_dir --preset clang-debug -DMM_RUNNING_IN_QEMU=ON
 cmake --build .
 
 if [[ -d "qemu-debug.pid" ]]; then
