@@ -18,3 +18,5 @@ typedef unsigned char uchar;
 typedef signed char schar;
 typedef u64 usize;
 typedef i64 isize;
+
+#define PERIPHERALS_BASE 0x3F000000UL // TODO: might need to find a better file for this defintion at some point.

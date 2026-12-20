@@ -124,6 +124,8 @@ target_sources(${kernel} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/kernel.c
     ${CMAKE_CURRENT_SOURCE_DIR}/boot.S
 
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/uart.c
+
     # TODO: Put the assembly sandbox behind a development flag.
     ${CMAKE_CURRENT_SOURCE_DIR}/src/asm_sandbox/01.add.S
 )
