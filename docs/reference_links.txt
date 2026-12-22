@@ -1,0 +1,16 @@
+Bare Metal programming tutorial for Raspberry PI 3 specifically
+    https://github.com/bztsrc/raspi3-tutorial/tree/master
+
+Reference bare metal kernel for Raspberry PI SoCs
+    https://github.com/rsta2/circle/tree/master
+
+Pico printf that I can temporarily use for formatting strings:
+    https://github.com/rom-p/picoprintf/tree/main
+
+ARM assembly learning materials:
+    https://mariokartwii.com/arm64/ - Very Basic and more theoretical
+    https://thinkingeek.com/series/arm-assembler-raspberry-pi/ - ASM specifc and more datailed
+    https://github.com/rofirrim/raspberry-pi-assembler/tree/master/chapter01 -- Code for the chapters of the above tutorial.
+
+
+
