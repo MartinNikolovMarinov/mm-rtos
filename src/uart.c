@@ -12,6 +12,11 @@ void uart_init(void) {
     // Clear pending UART interrupts.
     UART0_ICR = UART0_ICR_ALL;
 
+    // TODO: use a mailbox get clock rate to take the clock and do this calculation properly.
+    // Configure 115200 baud assuming a 48 MHz UART clock.
+    UART0_IBRD = 26;
+    UART0_FBRD = 3;
+
     // 8 data bits, no parity, one stop bit; enable FIFOs.
     UART0_LCRH = UART0_LCRH_WLEN_8 | UART0_LCRH_FLAG_FEN;
 
