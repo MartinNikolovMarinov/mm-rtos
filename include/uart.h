@@ -1,5 +1,6 @@
 #pragma once
 
+#include "str.h"
 #include "types.h"
 
 #define UART0_OFFSET 0x00201000UL
@@ -11,9 +12,6 @@
 #define UART0_CR_OFFSET   0x30
 #define UART0_IMSC_OFFSET 0x38
 #define UART0_ICR_OFFSET  0x44
-
-// Memory-Mapped Input/Output 32-bit - hardware registers accessed through memory addresses.
-#define MMIO32(addr) (*(volatile u32 *)(addr))
 
 // UARTDR - Data Register - RW
 // This register is used to exchange data between the CPU and the UART hardware.
@@ -153,3 +151,4 @@ enum UART0_ICR_FLAGS : u32 {
 
 void uart_init(void);
 void uart_putc(char c);
+void uart_puts(str_view msg);

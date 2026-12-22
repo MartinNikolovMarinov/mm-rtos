@@ -1,18 +1,26 @@
 cmake_minimum_required(VERSION 3.21)
 project(mm_rtos VERSION 0.0.1 LANGUAGES C ASM)
 
-# Target executables
+# Requirements check.
+
+if(NOT CMAKE_C_COMPILER_ID STREQUAL "Clang" OR CMAKE_C_COMPILER_VERSION VERSION_LESS 22)
+    message(FATAL_ERROR
+        "This project requires Clang 22 or newer for _Defer (-fdefer-ts). "
+        "Found ${CMAKE_C_COMPILER_ID} ${CMAKE_C_COMPILER_VERSION}.")
+endif()
+
+# Target executables.
 
 set(kernel kernel)
 
-# Standard Requirements:
+# Standard Requirements.
 
 set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS ON) # gnu/clang specific language extensions are allowed
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON) # Generates compile_commands.json
 
-# Find necessary tools:
+# Find necessary tools.
 
 find_program(LLVM_OBJCOPY
     NAMES llvm-objcopy
@@ -20,7 +28,7 @@ find_program(LLVM_OBJCOPY
     REQUIRED
 )
 
-# Include CMake helper modules:
+# Include CMake helper modules.
 
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
@@ -58,7 +66,13 @@ function(create_exe target)
         # Restricts generated code to general-purpose registers, avoiding the floating-point/NEON register bank.
         # TODO: Configure access to SIMD register bank.
         -mgeneral-regs-only
+        # Enable the clang 22 _Defer extension.
+        -fdefer-ts
     )
+
+    if(MM_KEEP_COMPILER_INTERMEDIATE_FILES)
+        target_compile_options(${target} PRIVATE -save-temps=obj)
+    endif()
 
     if (${MM_DEBUG})
         target_compile_options(${target} PRIVATE -g -O0 -Wall -Wextra)
@@ -93,13 +107,15 @@ require_option(
     MM_RUNNING_IN_QEMU
 )
 
+option(MM_KEEP_COMPILER_INTERMEDIATE_FILES "Keep compiler intermediates beside each object file" OFF)
+
 if(NOT CMAKE_BUILD_TYPE OR CMAKE_BUILD_TYPE STREQUAL "Release")
     set(MM_DEBUG OFF)
 else()
     set(MM_DEBUG ON)
 endif()
 
-# Print Selected Options:
+# Print Selected Options.
 log_info("---------------------------------------------")
 log_info("Configured from preset:        ${CONFIGURED_FROM_PRESET}")
 log_info("Project Version:               ${PROJECT_VERSION}")
@@ -125,6 +141,10 @@ target_sources(${kernel} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/boot.S
 
     ${CMAKE_CURRENT_SOURCE_DIR}/src/uart.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/gpio.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/str.c
+
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/debug/assert.c
 
     # TODO: Put the assembly sandbox behind a development flag.
     ${CMAKE_CURRENT_SOURCE_DIR}/src/asm_sandbox/01.add.S
@@ -148,7 +168,7 @@ add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/kernel8.img"
     DEPENDS ${kernel}
     VERBATIM
 )
-# Include image generation in the default build:
+# Include image generation in the default build.
 add_custom_target(kernel_image ALL
     DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/kernel8.img"
 )

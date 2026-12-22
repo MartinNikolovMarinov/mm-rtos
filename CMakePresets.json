@@ -9,6 +9,7 @@
                 "CONFIGURED_FROM_PRESET": "ON",
 
                 "MM_RUNNING_IN_QEMU": "OFF",
+                "MM_KEEP_COMPILER_INTERMEDIATE_FILES": "OFF",
 
                 "MM_BOARD": "raspi3bplus",
                 "MM_CPU": "cortex-a53",

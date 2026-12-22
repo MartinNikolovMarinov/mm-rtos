@@ -1,3 +1,5 @@
+#include "gpio.h"
+#include "str.h"
 #include "uart.h"
 
 void uart_init(void) {
@@ -15,6 +17,13 @@ void uart_init(void) {
 
     // Enable the UART and its transmitter.
     UART0_CR = UART0_CR_FLAGS_UARTEN | UART0_CR_FLAGS_TXE;
+
+    // TODO: Configure GPIO
+    // gpio_set_function(14, GPIO_FSEL_ALT0);
+    // gpio_set_function(15, GPIO_FSEL_ALT0);
+
+    // gpio_set_pull(14, GPIO_PULL_NONE);
+    // gpio_set_pull(14, GPIO_PULL_UP);
 }
 
 void uart_putc(char c) {
@@ -27,4 +36,10 @@ void uart_putc(char c) {
 
     // Write to the data register to transmit one byte.
     UART0_DR = (uchar)(c);
+}
+
+void uart_puts(str_view msg) {
+    for (usize i = 0; i < msg.len; i++) {
+        uart_putc(msg.data[i]);
+    }
 }

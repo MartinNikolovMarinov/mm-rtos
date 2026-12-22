@@ -19,4 +19,8 @@ typedef signed char schar;
 typedef u64 usize;
 typedef i64 isize;
 
-#define PERIPHERALS_BASE 0x3F000000UL // TODO: might need to find a better file for this defintion at some point.
+// The physicall address where all peripheral devices are mapped in memory.
+#define PERIPHERALS_BASE 0x3F000000UL
+
+// Memory-Mapped Input/Output 32-bit - hardware registers accessed through memory addresses.
+#define MMIO32(addr) (*(volatile u32 *)(addr))
