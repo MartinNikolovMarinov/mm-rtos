@@ -150,5 +150,6 @@ enum UART0_ICR_FLAGS : u32 {
 };
 
 void uart_init(void);
-void uart_putc(char c);
-void uart_puts(str_view msg);
+void uart_put_char(char c);
+void uart_put_str_view(str_view msg);
+void uart_put_u32(u32 x);

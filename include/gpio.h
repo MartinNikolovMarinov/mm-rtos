@@ -56,7 +56,8 @@
 // 011        Alternate function 4
 // 010        Alternate function 5
 //
-// The meaning of each alternate function depends on the specific GPIO pin and it's described in the manual.
+// NOTE: The meaning of each alternate function depends on the specific GPIO pin and it's described in the manual in
+// section 6.2 Alternative Function Assignments page 102.
 #define GPIO_GPFSEL0 MMIO32(GPIO_BASE + GPIO_GPFSEL0_OFFSET)
 #define GPIO_GPFSEL1 MMIO32(GPIO_BASE + GPIO_GPFSEL1_OFFSET)
 #define GPIO_GPFSEL2 MMIO32(GPIO_BASE + GPIO_GPFSEL2_OFFSET)
@@ -77,4 +78,7 @@ enum GPIO_FSEL : u32 {
 };
 
 void gpio_set_function(u32 pin, u32 function_select);
+
+
+
 void gpio_set_pull(u32 pin, u32 function_select);

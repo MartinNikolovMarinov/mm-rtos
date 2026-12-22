@@ -18,15 +18,17 @@ void uart_init(void) {
     // Enable the UART and its transmitter.
     UART0_CR = UART0_CR_FLAGS_UARTEN | UART0_CR_FLAGS_TXE;
 
-    // TODO: Configure GPIO
-    // gpio_set_function(14, GPIO_FSEL_ALT0);
-    // gpio_set_function(15, GPIO_FSEL_ALT0);
+    // Configure GPIO pin 14 for UART0 data transmission (TXD0).
+    gpio_set_function(14, GPIO_FSEL_ALT0);
+
+    // Configure GPIO pin 15 for UART0 data reception (RXD0).
+    gpio_set_function(15, GPIO_FSEL_ALT0);
 
     // gpio_set_pull(14, GPIO_PULL_NONE);
     // gpio_set_pull(14, GPIO_PULL_UP);
 }
 
-void uart_putc(char c) {
+void uart_put_char(char c) {
     while (true) {
         bool transmit_fifo_is_full = UART0_FR & UART0_FR_FLAG_TXFF;
         if (!transmit_fifo_is_full) {
@@ -38,8 +40,15 @@ void uart_putc(char c) {
     UART0_DR = (uchar)(c);
 }
 
-void uart_puts(str_view msg) {
+void uart_put_str_view(str_view msg) {
     for (usize i = 0; i < msg.len; i++) {
-        uart_putc(msg.data[i]);
+        uart_put_char(msg.data[i]);
     }
+}
+
+void uart_put_u32(u32 x) {
+    char buf[32];
+    str s = { .data = buf, .len = 0 };
+    u32_to_str(x, &s);
+    uart_put_str_view(str_to_str_view(s));
 }
