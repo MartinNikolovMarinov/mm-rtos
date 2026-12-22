@@ -24,8 +24,9 @@ void uart_init(void) {
     // Configure GPIO pin 15 for UART0 data reception (RXD0).
     gpio_set_function(15, GPIO_FSEL_ALT0);
 
-    // gpio_set_pull(14, GPIO_PULL_NONE);
-    // gpio_set_pull(14, GPIO_PULL_UP);
+    // Select the disabled pull-up/down configuration.
+    gpio_set_pull(14, GPIO_GPPUD_FUNC_PULL_NONE);
+    gpio_set_pull(15, GPIO_GPPUD_FUNC_PULL_UP);
 }
 
 void uart_put_char(char c) {

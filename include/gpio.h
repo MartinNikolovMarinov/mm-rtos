@@ -11,6 +11,9 @@
 #define GPIO_GPFSEL3_OFFSET 0x0C
 #define GPIO_GPFSEL4_OFFSET 0x10
 #define GPIO_GPFSEL5_OFFSET 0x14
+#define GPIO_GPPUD_OFFSET   0x94
+#define GPPUDCLK0_OFFSET    0x98
+#define GPPUDCLK1_OFFSET    0x9C
 
 // GPFSELn - GPIO Function Select Registers - RW
 //
@@ -66,7 +69,7 @@
 #define GPIO_GPFSEL5 MMIO32(GPIO_BASE + GPIO_GPFSEL5_OFFSET)
 
 // GPIO Function Select Enum
-enum GPIO_FSEL : u32 {
+typedef enum GPIO_FSEL : u32 {
     GPIO_FSEL_IN   = 0b000,
     GPIO_FSEL_OUT  = 0b001,
     GPIO_FSEL_ALT0 = 0b100,
@@ -75,10 +78,58 @@ enum GPIO_FSEL : u32 {
     GPIO_FSEL_ALT3 = 0b111,
     GPIO_FSEL_ALT4 = 0b011,
     GPIO_FSEL_ALT5 = 0b010,
-};
+} GPIO_FSEL;
 
-void gpio_set_function(u32 pin, u32 function_select);
+/**
+ * \brief Configures a GPIO pin as an input, an output, or an alternate peripheral function.
+ *
+ * Updates only the pin's three-bit field in the GPIO Function Select Registers (GPFSELn) described in
+ * Chapter 6, section 6.1, tables 6-2 through 6-7. See section 6.2, page 102, for alternate function assignments.
+ *
+ * @param pin - the GPIO pin to configure [0..53].
+ * @param gpfsel_func_select - the function to assign to the pin.
+ */
+void gpio_set_function(u32 pin, GPIO_FSEL gpfsel_func_select);
 
+// GPPUD - GPIO Pin Pull-up/down Enable - RW
+//
+// Controls which type of internal pull resistor is to be applied to the selected GPIO pins.
+//
+// Binary   Function
+// 00       Disable pull-up/down
+// 01       Enable pull-down
+// 10       Enable pull-up
+// 11       Reserved
+//
+// Writing to this register alone does not change the pull configuration of any GPIO pin. It establishes the
+// configuration that will subsequently be applied through the clock registers.
+#define GPIO_GPPUD MMIO32(GPIO_BASE + GPIO_GPPUD_OFFSET)
 
+typedef enum GPIO_GPPUD_FUNC : u32 {
+    GPIO_GPPUD_FUNC_PULL_NONE = 0b00,
+    GPIO_GPPUD_FUNC_PULL_DOWN = 0b01,
+    GPIO_GPPUD_FUNC_PULL_UP   = 0b10,
+} GPIO_GPPUD_FUNC;
 
-void gpio_set_pull(u32 pin, u32 function_select);
+// GPPUDCLK0 - GPIO Pin Pull-up/down Enable Clock 0 - RW
+//
+// Selects which GPIO pins, from GPIO 0 through GPIO 31, receive the configuration specified in GPPUD.
+// Each bit corresponds to one GPIO pin.
+#define GPIO_GPPUDCLK0 MMIO32(GPIO_BASE + GPPUDCLK0_OFFSET)
+
+// GPPUDCLK1 - GPIO Pin Pull-up/down Enable Clock 1 - RW
+//
+// Selects which GPIO pins, from GPIO 32 through GPIO 53, receive the configuration specified in GPPUD.
+// Each bit corresponds to one GPIO pin.
+#define GPIO_GPPUDCLK1 MMIO32(GPIO_BASE + GPPUDCLK1_OFFSET)
+
+/**
+ * \brief This function controls the actuation of internal pull-downs on the respective GPIO pin.
+ *
+ * Implements the sequence described in gppud_func_select Chapter 6, section 6.1, page 101, under GPIO Pull-up/down
+ * Clock Registers (GPPUDCLKn).
+ *
+ * @param pin - one of the gpio pins to configure [0..53]
+ * @param gppud_func_select - the selected pull-up/down configuration.
+ */
+void gpio_set_pull(u32 pin, GPIO_GPPUD_FUNC gppud_func_select);

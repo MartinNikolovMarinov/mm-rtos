@@ -42,7 +42,7 @@ Here is a simplified version of Figure 6-1 on page 89 in the manual.
 
 A **multiplexer** (MUX) is an electronic switch that selects one of several signals. The CPU controls that switch through the **GPIO Function Select registers** (GPFSEL). This allows the same physical pin to serve different purposes.
 
-# Configuring a GPIO pin?
+## Configuring a GPIO pin
 
 Each GPIO pin has 3 configuration bits that determine its function.
 
@@ -73,3 +73,13 @@ When you configure GPIO14 as ALT0, the UART0 peripheral takes control of its out
 CPU → UART0 → GPIO14 → External device
 
 The CPU can now write a character to UART0_DR, and the UART hardware generates the electrical signals automatically.
+
+## Pull-up and pull-down resistors
+
+When a GPIO input is not externally driven, its voltage can fluctuate unpredictably. This is called a **floating input**.
+
+* **Pull-up**: weakly connects the pin to 3.3 V, establishing a default logical HIGH.
+* **Pull-down**: weakly connects the pin to GND, establishing a default logical LOW.
+* **Disabled**: neither internal resistor is connected.
+
+![resitor pull up and down](../imgs/resistor_pull_up_and_down.png)

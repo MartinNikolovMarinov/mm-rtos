@@ -32,14 +32,14 @@
 // 7    TXFE        Transmit FIFO is empty
 #define UART0_FR MMIO32(UART0_BASE + UART0_FR_OFFSET)
 
-enum UART0_FR_FLAGS : u32 {
+typedef enum UART0_FR_FLAGS : u32 {
     UART0_FR_FLAG_CTS  = 1 << 0,
     UART0_FR_FLAG_BUSY = 1 << 3,
     UART0_FR_FLAG_RXFE = 1 << 4,
     UART0_FR_FLAG_TXFF = 1 << 5,
     UART0_FR_FLAG_RXFF = 1 << 6,
     UART0_FR_FLAG_TXFE = 1 << 7,
-};
+} UART0_FR_FLAGS;
 
 // UARTLCRH - Line Control Register - RW
 // This register defines the format of the serial data transmitted and received.
@@ -53,22 +53,22 @@ enum UART0_FR_FLAGS : u32 {
 // 7    SPS         With parity enabled, force the parity bit to 0 if EPS is set or 1 if clear
 #define UART0_LCRH MMIO32(UART0_BASE + UART0_LCRH_OFFSET)
 
-enum UART0_LCRH_FLAGS : u32 {
+typedef enum UART0_LCRH_FLAGS : u32 {
     UART0_LCRH_FLAG_BRK    = 1 << 0,
     UART0_LCRH_FLAG_PEN    = 1 << 1,
     UART0_LCRH_FLAG_EPS    = 1 << 2,
     UART0_LCRH_FLAG_STP2   = 1 << 3,
     UART0_LCRH_FLAG_FEN    = 1 << 4,
     UART0_LCRH_FLAG_SPS    = 1 << 7,
-};
+} UART0_LCRH_FLAGS;
 
-enum UART0_LCRH_WLEN : u32 {
+typedef enum UART0_LCRH_WLEN : u32 {
     UART0_LCRH_WLEN_MASK = 0b11U << 5, // Length bit mask
     UART0_LCRH_WLEN_5    = 0b00U << 5, // Data length 5
     UART0_LCRH_WLEN_6    = 0b01U << 5, // Data length 6
     UART0_LCRH_WLEN_7    = 0b10U << 5, // Data length 7
     UART0_LCRH_WLEN_8    = 0b11U << 5, // Data length 8
-};
+} UART0_LCRH_WLEN;
 
 // UARTCR - Control Register - RW
 // The control register controls the operational state of the UART peripheral. It enables or disables the UART, its
@@ -83,7 +83,7 @@ enum UART0_LCRH_WLEN : u32 {
 // 15   CTSEN       Enable CTS hardware flow control
 #define UART0_CR MMIO32(UART0_BASE + UART0_CR_OFFSET)
 
-enum UART0_CR_FLAGS : u32 {
+typedef enum UART0_CR_FLAGS : u32 {
     UART0_CR_FLAGS_UARTEN = 1 << 0,
     UART0_CR_FLAGS_LBE    = 1 << 7,
     UART0_CR_FLAGS_TXE    = 1 << 8,
@@ -91,7 +91,7 @@ enum UART0_CR_FLAGS : u32 {
     UART0_CR_FLAGS_RTS    = 1 << 11,
     UART0_CR_FLAGS_RTSEN  = 1 << 14,
     UART0_CR_FLAGS_CTSEN  = 1 << 15,
-};
+} UART0_CR_FLAGS;
 
 // UARTIMSC - Interrupt Mask Set/Clear Register - RW
 // Set a bit to allow the corresponding source to assert the UART interrupt line.
@@ -108,7 +108,7 @@ enum UART0_CR_FLAGS : u32 {
 // 10   OEIM        Receive FIFO overrun
 #define UART0_IMSC MMIO32(UART0_BASE + UART0_IMSC_OFFSET)
 
-enum UART0_IMSC_FLAGS : u32 {
+typedef enum UART0_IMSC_FLAGS : u32 {
     UART0_IMSC_FLAG_CTSMIM = 1U << 1,
     UART0_IMSC_FLAG_RXIM   = 1U << 4,
     UART0_IMSC_FLAG_TXIM   = 1U << 5,
@@ -119,7 +119,7 @@ enum UART0_IMSC_FLAGS : u32 {
     UART0_IMSC_FLAG_OEIM   = 1U << 10,
     UART0_IMSC_FLAG_ALL    = UART0_IMSC_FLAG_CTSMIM | UART0_IMSC_FLAG_RXIM | UART0_IMSC_FLAG_TXIM | UART0_IMSC_FLAG_RTIM |
                              UART0_IMSC_FLAG_FEIM | UART0_IMSC_FLAG_PEIM | UART0_IMSC_FLAG_BEIM | UART0_IMSC_FLAG_OEIM,
-};
+} UART0_IMSC_FLAGS;
 
 // UARTICR - Interrupt Clear Register - W
 // Write 1 to clear a pending interrupt without changing its mask. Writing 0 has no effect.
@@ -136,7 +136,7 @@ enum UART0_IMSC_FLAGS : u32 {
 // 10   OEIC        Receive FIFO overrun
 #define UART0_ICR MMIO32(UART0_BASE + UART0_ICR_OFFSET)
 
-enum UART0_ICR_FLAGS : u32 {
+typedef enum UART0_ICR_FLAGS : u32 {
     UART0_ICR_FLAG_CTSMIC = 1U << 1,
     UART0_ICR_FLAG_RXIC   = 1U << 4,
     UART0_ICR_FLAG_TXIC   = 1U << 5,
@@ -147,7 +147,7 @@ enum UART0_ICR_FLAGS : u32 {
     UART0_ICR_FLAG_OEIC   = 1U << 10,
     UART0_ICR_ALL         = UART0_ICR_FLAG_CTSMIC | UART0_ICR_FLAG_RXIC | UART0_ICR_FLAG_TXIC | UART0_ICR_FLAG_RTIC |
                             UART0_ICR_FLAG_FEIC | UART0_ICR_FLAG_PEIC | UART0_ICR_FLAG_BEIC | UART0_ICR_FLAG_OEIC,
-};
+} UART0_ICR_FLAGS;
 
 void uart_init(void);
 void uart_put_char(char c);

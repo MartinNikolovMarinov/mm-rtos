@@ -1,22 +1,10 @@
 #include "debug/assert.h"
 
-#include "macro_magic.h"
+#include "cpu.h"
 #include "str.h"
 #include "uart.h"
 
 #include <stdarg.h>
-
-// TODO: [REFACTOR] Find a better place for this halt cpu logic.
-[[noreturn]] void halt_cpu() {
-    // TODO: Should probably stop interupts and preemption here.
-    // TODO: Should probably halt all CPU cores.
-
-    while (true) {
-        asm volatile("wfe");
-    }
-
-    UNREACHABLE;
-}
 
 // TODO: [PRINTF] replace the uart printing with some printf implementation.
 //                I am not sure what device should be the standard out in the long term; using uart for now.
@@ -47,5 +35,7 @@ void raise_panic(const char* expr, const char* file, u32 line, const char* funct
 
     uart_put_str_view(cstr_to_str_view("\r\n"));
 
+    // TODO: Should probably stop interupts and preemption here.
+    // TODO: Should probably halt all CPU cores.
     halt_cpu();
 }
