@@ -51,7 +51,7 @@
             "inherits": "release-base",
             "toolchainFile": "${sourceDir}/cmake/toolchains/clang-aarch64-none-elf.cmake",
             "cacheVariables" : {
-                "MM_RUNNING_IN_QEMU": "ON"
+                "MM_RUNNING_IN_QEMU": "OFF"
             }
         }
     ]
